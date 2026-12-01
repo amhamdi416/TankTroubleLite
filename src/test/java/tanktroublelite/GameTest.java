@@ -63,7 +63,7 @@ class GameTest {
         right = new Player("Right", Color.BLUE, strategies[1], Direction.LEFT);
         MazeProvider provider = () -> maze;
         SpawnPolicy spawns = m -> Arrays.asList(leftSpawn, rightSpawn);
-        game = new Game(provider, spawns, Arrays.asList(left, right), new GameSettings(3, 40, 4, 3));
+        game = new Game(provider, spawns, Arrays.asList(left, right), new GameSettings(3, 40, 1, 4, 3));
         listener = new RecordingListener();
         scoreboard = new Scoreboard(game.getPlayers());
         game.addListener(listener);
