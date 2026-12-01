@@ -13,16 +13,19 @@ class PlayingState implements GameState {
      */
     @Override
     public void update(Game game) {
+        int tick = ticks++;
         game.launchBullets();
 
-        if (ticks++ % game.getSettings().getTankMoveInterval() == 0) {
+        if (tick % game.getSettings().getTankMoveInterval() == 0) {
             game.advanceTanks();
             if (game.endRoundIfTankHit()) {
                 return;
             }
         }
 
-        game.advanceBullets();
-        game.endRoundIfTankHit();
+        if (tick % game.getSettings().getBulletMoveInterval() == 0) {
+            game.advanceBullets();
+            game.endRoundIfTankHit();
+        }
     }
 }
